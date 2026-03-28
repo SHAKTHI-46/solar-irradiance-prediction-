@@ -1,4 +1,14 @@
-import streamlit as st
+import sys
+
+try:
+    import streamlit as st
+except ModuleNotFoundError as e:
+    print("ERROR: streamlit is not installed. Please install dependencies before running this app:")
+    print("  python3 -m venv .venv")
+    print("  source .venv/bin/activate")
+    print("  pip install -r requirements.txt")
+    sys.exit(1)
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -11,9 +21,25 @@ from sklearn.ensemble import (RandomForestRegressor, GradientBoostingRegressor,
 from sklearn.linear_model import Ridge, Lasso, ElasticNet
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.neighbors import KNeighborsRegressor
-from xgboost import XGBRegressor
-from lightgbm import LGBMRegressor
-from catboost import CatBoostRegressor
+
+try:
+    from xgboost import XGBRegressor
+except ModuleNotFoundError as e:
+    print("ERROR: xgboost is not installed. Install to use this app: pip install xgboost")
+    raise
+
+try:
+    from lightgbm import LGBMRegressor
+except ModuleNotFoundError as e:
+    print("ERROR: lightgbm is not installed. Install to use this app: pip install lightgbm")
+    raise
+
+try:
+    from catboost import CatBoostRegressor
+except ModuleNotFoundError as e:
+    print("ERROR: catboost is not installed. Install to use this app: pip install catboost")
+    raise
+
 import warnings
 from datetime import datetime
 import time
